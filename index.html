@@ -1,0 +1,207 @@
+
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijju Birthday ❤️</title><style>
+/* ================= GLOBAL ================= */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:linear-gradient(180deg,#12001a,#2b0033,#12001a);color:#fff1f5;overflow-x:hidden;}
+.hidden{display:none;}
+.center{display:flex;justify-content:center;align-items:center;flex-direction:column}
+
+/* ================= LOCK SCREEN ================= */
+#lock{height:100vh;text-align:center;padding:20px;}
+#lock h2{font-size:28px;margin-bottom:20px;color:#ff85b3;}
+#lock input{padding:12px;border-radius:25px;border:none;outline:none;text-align:center;font-size:16px;}
+#lock button{margin-top:15px;padding:10px 25px;border:none;border-radius:25px;background:#ff4f8b;color:white;font-size:16px;box-shadow:0 0 20px rgba(255,79,139,0.4);}
+#countdown{font-size:22px;margin-top:20px;color:#ffd6e0;font-weight:bold;}
+
+/* ================= APP SECTIONS ================= */
+section{min-height:100vh;padding:30px;transition:opacity 0.6s ease;}
+h1,h2,h3{color:#ff85b3;}
+p{font-size:18px;line-height:1.6;}
+.italic{font-style:italic;color:#ffd6e0;margin-top:15px;}
+.names span{display:block;margin-top:10px;font-size:20px;text-align:center;animation:floatUp 4s ease-in-out infinite;}
+@keyframes floatUp{0%,100%{transform:translateY(0px);}50%{transform:translateY(-8px);}}
+
+/* ================= PROPOSAL ================= */
+#proposalCard{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);display:none;justify-content:center;align-items:center;z-index:10;}
+#proposalBox{background:#1f0026;padding:40px;border-radius:20px;text-align:center;box-shadow:0 0 30px rgba(255,79,139,0.6);animation:proposalAnim 0.6s ease-out;}
+#proposalBox button{margin:10px;padding:12px 25px;border:none;border-radius:25px;background:#ff4f8b;color:white;font-size:16px;cursor:pointer;box-shadow:0 0 15px rgba(255,79,139,0.3);}
+@keyframes proposalAnim{0%{transform:scale(0.6);opacity:0;}100%{transform:scale(1);opacity:1;}}
+
+/* ================= GAME ================= */
+#board{display:grid;grid-template-columns:repeat(3,80px);gap:10px;margin-top:20px}
+#board button{width:80px;height:80px;font-size:32px;border:none;border-radius:15px;background:#1f0026;color:white;box-shadow:0 0 15px rgba(255,79,139,0.4);cursor:pointer;transition:transform 0.3s ease, box-shadow 0.3s ease;}
+#board button:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(255,79,139,0.6);}
+.pop{animation:pop 0.3s ease;}
+@keyframes pop{0%{transform:scale(0.6);}60%{transform:scale(1.2);}100%{transform:scale(1);}}
+
+/* ================= BOTTOM NAV ================= */
+nav{position:fixed;bottom:0;width:100%;background:#1a001f;display:flex;justify-content:space-around;padding:10px 0;}
+nav button{background:none;border:none;color:#ffd6e0;font-size:14px;cursor:pointer;transition:color 0.3s;}
+nav button.active{color:#ff4f8b;}
+
+/* ================= FLOATING HEARTS ================= */
+.heart{position:absolute;font-size:20px;animation:floatHeart 4s ease-in forwards;pointer-events:none;}
+@keyframes floatHeart{0%{opacity:1;transform:translateY(0px) scale(0.5);}50%{transform:translateY(-40px) scale(1.2);}100%{opacity:0;transform:translateY(-80px) scale(1);}}
+
+/* ================= CONFETTI ================= */
+.confetti{position:absolute;width:8px;height:8px;background:#ff4f8b;animation:confettiFall linear infinite;}
+@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg);}100%{transform:translateY(100vh) rotate(360deg);}}
+
+/* ================= HEARTBEAT ================= */
+@keyframes heartbeat{0%,100%{transform:scale(1);}25%{transform:scale(1.1);}50%{transform:scale(1.2);}75%{transform:scale(1.1);}}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:480px){#board{grid-template-columns:repeat(3,60px);gap:8px;}#board button{width:60px;height:60px;font-size:24px;}#proposalBox{padding:25px;}nav button{font-size:12px;}}
+</style></head>
+<body><!-- LOCK --><div id="lock" class="center">
+  <h2>Only one heart has the key 💗</h2>
+  <input id="pass" placeholder="Enter password">
+  <button onclick="unlock()">Unlock ✨</button>
+  <div id="countdown"></div>
+</div><!-- APP --><div id="app" class="hidden">
+  <section id="home">
+    <h1>Happy Birthday Vijju ❤️</h1>
+    <div class="names">
+      <span>Pichi ✨</span>
+      <span>Vijju ❤️</span>
+      <span>Kutty 🩷</span>
+      <span>My Heart 💗</span>
+    </div>
+    <button onclick="openProposal()">One Question 💍</button>
+  </section>
+  <section id="surprise" class="hidden">
+    <p>Pichi ❤️, na life ki vachaka motham change ayyindhi 🩷</p>
+    <p>Nee smile na best medicine 🤍</p>
+  </section>
+  <section id="message" class="hidden">
+    <p>Kutty 🩷, will you choose me… not just today,<br>but in every version of tomorrow?<br><br>I choose you — in everything.</p>
+    <p class="italic">Always waiting for you 💓…<br>Nenu ninu appudeyna accept chestha .. because trust you 💗🫠</p>
+  </section>
+  <section id="game" class="hidden center">
+    <h2>Vijju ❤️ vs Me 🤍</h2>
+    <p>White heart 🤍 nenu raa… Computer tho kavalani odipotha 😌💗</p>
+    <div id="board"></div>
+    <p id="result"></p>
+  </section>
+  <section id="secret" class="hidden">
+    <p>Idhi only nee kosam maa 💗</p>
+  </section>
+</div><!-- PROPOSAL --><div id="proposalCard">
+  <div id="proposalBox">
+    <h2>Will you be mine forever? 💗</h2>
+    <button onclick="yes()">YES 💞</button>
+    <button onclick="yes()">Always YES 🫶</button>
+  </div>
+</div><!-- AUDIO --><audio id="bgm" loop src="bg.mp3"></audio> <audio id="dheema" src="dheema.mp3"></audio> <audio id="pop" src="heart-pop.mp3"></audio>
+
+<!-- NAV --><nav id="nav" class="hidden">
+  <button onclick="show('home')" class="active">Home</button>
+  <button onclick="show('surprise')">Surprise</button>
+  <button onclick="show('message')">Message</button>
+  <button onclick="show('game')">Game</button>
+  <button onclick="show('secret')">Secret</button>
+</nav><script>
+/* ================= GLOBAL ================= */
+const PASSWORD="17-08-2026";
+const player="❤️";
+const computer="🤍";
+let turn=player;
+let gameOver=false;
+const lock=document.getElementById('lock');
+const app=document.getElementById('app');
+const pass=document.getElementById('pass');
+const nav=document.getElementById('nav');
+const bgm=document.getElementById('bgm');
+const dheema=document.getElementById('dheema');
+const pop=document.getElementById('pop');
+
+/* ================= LOCK FUNCTION ================= */
+function unlock(){
+  if(pass.value===PASSWORD){
+    lock.classList.add("hidden");
+    app.classList.remove("hidden");
+    nav.classList.remove("hidden");
+    bgm.play().catch(()=>{});
+  }else alert("Try again pichi 🩷");
+}
+
+/* ================= TABS ================= */
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  nav.querySelector(`[onclick*='${id}']`).classList.add('active');
+}
+
+/* ================= PROPOSAL ================= */
+const proposalCard=document.getElementById('proposalCard');
+function openProposal(){
+  bgm.pause();
+  proposalCard.style.display='flex';
+  dheema.play();
+}
+function yes(){
+  proposalCard.style.display='none';
+}
+
+/* ================= COUNTDOWN ================= */
+const countdownEl=document.getElementById('countdown');
+const targetDate=new Date('2026-02-22T00:00:00');
+function updateCountdown(){
+  const now=new Date();
+  const diff=targetDate-now;
+  if(diff<=0){
+    countdownEl.innerText="Happy Birthday Vijju ❤️";
+    clearInterval(timer);
+    return;
+  }
+  const d=Math.floor(diff/(1000*60*60*24));
+  const h=Math.floor((diff/(1000*60*60))%24);
+  const m=Math.floor((diff/(1000*60))%60);
+  const s=Math.floor((diff/1000)%60);
+  countdownEl.innerText=`${d}d ${h}h ${m}m ${s}s`;
+}
+const timer=setInterval(updateCountdown,1000);
+updateCountdown();
+
+/* ================= XOX GAME ================= */
+const board=document.getElementById('board');
+const result=document.getElementById('result');
+let cells=[];
+for(let i=0;i<9;i++){
+  const b=document.createElement('button');
+  b.onclick=()=>playerMove(b);
+  board.appendChild(b);
+  cells.push(b);
+}
+function playerMove(cell){
+  if(cell.innerText||gameOver)return;
+  place(cell,player);
+  if(checkWin(player)){
+    result.innerText="Vijju ❤️ gelichindhi… 🤍 kavalani odipoyindhi 😌💗";
+    gameOver=true;return;
+  }
+  setTimeout(computerMove,500);
+}
+function computerMove(){
+  if(gameOver)return;
+  const empty=cells.filter(c=>!c.innerText);
+  if(empty.length===0)return;
+  const cell=empty[Math.floor(Math.random()*empty.length)];
+  place(cell,computer);
+}
+function place(cell,symbol){
+  cell.innerText=symbol;
+  cell.classList.add('pop');
+  pop.currentTime=0;pop.play();
+}
+function checkWin(sym){
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  return wins.some(w=>w.every(i=>cells[i].innerText===sym));
+}
+</script></body>
+  </html>
